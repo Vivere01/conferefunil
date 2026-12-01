@@ -103,12 +103,8 @@ h1{font-size:31px;line-height:1.14;margin:14px 0 12px;letter-spacing:-.5px;text-
 
   <!-- ===== TELÚNICA ÚNICA — VSL ===== -->
   <div class="fade">
-    <div class="kicker">Vídeo de Venda</div>
-    <h1>Descubra a verdade em 3 minutos</h1>
-    <p class="lead">Assista ao vídeo abaixo e saiba exatamente o que está acontecendo no celular do seu parceiro ou parceira.</p>
-
     <div class="video-wrap">
-      <!-- Player VSL — vturb -->
+      <!-- Player VSL — vturb (botão nativo do player) -->
       <vturb-smartplayer id="vid-6b0f242ef358f12488fe2975" style="display: block; margin: 0 auto; width: 100%; ">
         <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div>
       </vturb-smartplayer>
@@ -119,25 +115,7 @@ h1{font-size:31px;line-height:1.14;margin:14px 0 12px;letter-spacing:-.5px;text-
         document.head.appendChild(s);
       </script>
     </div>
-
-    <button class="btn" id="checkoutBtn">QUERO ACESSO ILIMITADO — POR MENOS DE R$ 50</button>
-    <p class="note">Menos que 1 sessão de terapia · Cakto seguro · Cartão, Pix ou PicPay</p>
-    <p class="disc">Privacidade e segurança de dados 🔒</p>
   </div>
 </div>
-<script>
-const CHECKOUT_URL="https://pay.cakto.com.br/3eisr3u_1320943";
-
-const checkoutBtn=document.getElementById("checkoutBtn");
-
-checkoutBtn.addEventListener("click",()=>{
-  try{
-    if(window.ttq&&typeof window.ttq.track==="function"){
-      window.ttq.track("InitiateCheckout",{value:47,currency:"BRL"});
-    }
-  }catch(e){}
-  window.open(CHECKOUT_URL,"_blank","noopener");
-});
-</script>
 </body>
 </html>
