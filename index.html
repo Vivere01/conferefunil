@@ -211,23 +211,9 @@ h1{font-size:31px;line-height:1.14;margin:14px 0 12px;letter-spacing:-.5px;text-
     <vturb-smartplayer id="vid-6b0f242ef358f12488fe2975" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
     <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/cde36a62-5b86-436f-886b-de1d939a95c5/players/6b0f242ef358f12488fe2975/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
 
-    <!-- Confirmação de visualização -->
+    <!-- Mensagem abaixo do vídeo -->
     <div class="video-confirmado">
-      <label>
-        <input type="checkbox" id="videoAssistido"> Já assisti o vídeo completo
-      </label>
-    </div>
-
-    <!-- CTA abaixo do vídeo -->
-    <button class="cta-oraculo" id="btnCtaOraculo">ACESSAR ORÁCULO!</button>
-
-    <!-- Modal de aviso -->
-    <div class="modal-aviso-overlay" id="modalAviso">
-      <div class="modal-aviso-card">
-        <h3>Aguarde!</h3>
-        <p>Por favor, assista o vídeo completo antes de acessar o Oráculo.</p>
-        <button class="modal-aviso-btn" onclick="fecharModalAviso()">ENTENDI</button>
-      </div>
+      <span style="font-size:13px;color:#d6d6d6;font-weight:600;">Aguarde o vídeo terminar para acessar o Oráculo</span>
     </div>
 
     <!-- Depoimentos -->
@@ -265,43 +251,5 @@ h1{font-size:31px;line-height:1.14;margin:14px 0 12px;letter-spacing:-.5px;text-
   </div>
 </div>
 
-<script>
-const CHECKOUT_URL="https://pay.cakto.com.br/3eisr3u_1320943";
-const btnCta=document.getElementById("btnCtaOraculo");
-const chkVideo=document.getElementById("videoAssistido");
-const modal=document.getElementById("modalAviso");
-
-// Restaura estado salvo
-chkVideo.checked=localStorage.getItem("oracao_video_assistido")==="1";
-
-chkVideo.addEventListener("change",()=>{
-  localStorage.setItem("oracao_video_assistido",chkVideo.checked?"1":"0");
-});
-
-function abrirModalAviso(){
-  modal.classList.add("active");
-}
-function fecharModalAviso(){
-  modal.classList.remove("active");
-}
-
-btnCta.addEventListener("click",()=>{
-  if(!chkVideo.checked){
-    abrirModalAviso();
-    return;
-  }
-  try{
-    if(window.ttq&&typeof window.ttq.track==="function"){
-      window.ttq.track("InitiateCheckout",{value:47,currency:"BRL"});
-    }
-  }catch(e){}
-  window.open(CHECKOUT_URL,"_blank","noopener");
-});
-
-// Fecha modal clicando fora
-modal.addEventListener("click",e=>{
-  if(e.target===modal)fecharModalAviso();
-});
-</script>
 </body>
 </html>
